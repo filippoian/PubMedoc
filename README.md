@@ -1,16 +1,40 @@
-# React + Vite
+# Pub Médoc
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sito del Pub Médoc, birreria, pinseria e paninoteca: menu in italiano e inglese e richiesta di prenotazione su WhatsApp.
 
-Currently, two official plugins are available:
+**Online:** [pubmedocmenu.com](https://pubmedocmenu.com)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Cosa contiene
 
-## React Compiler
+- Menu diviso per categorie, con prezzi e descrizioni in due lingue
+- Modulo di prenotazione che prepara il messaggio per WhatsApp
+- Versione inglese su `/en`, informativa privacy su `/privacy` e `/en/privacy`
+- Installabile sul telefono, con sitemap e dati per i motori di ricerca
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Avvio in locale
 
-## Expanding the ESLint configuration
+Serve Node.js 20.19 o successivo.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # versione di produzione in dist/
+npm run lint
+```
+
+## Modificare i contenuti
+
+| Cosa | Dove |
+|---|---|
+| Piatti, birre, prezzi | `src/data/menu.js` (`description` in italiano, `descriptionEn` in inglese) |
+| Testi e nomi delle categorie | `src/data/translations.js` |
+| Titoli e descrizioni per i motori di ricerca | `src/components/SeoHead.jsx` |
+| Pagine indicizzate | `public/sitemap.xml` |
+
+## Pubblicazione
+
+Vercel pubblica il sito a ogni push su `main`. Indirizzi e intestazioni di sicurezza sono in `vercel.json`.
+
+## Tecnologie
+
+React 19, Vite, Tailwind CSS 4, Framer Motion, GSAP e React Router.
